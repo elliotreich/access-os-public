@@ -12,7 +12,7 @@ Access OS helps people find healthcare providers actually accepting their insura
 - Offices listed as accepting patients may have six-month waitlists
 - “Call to verify” is the workaround, not the solution
 
-See private `DESIGN.md` and `MVP_PLAN.md` for full scope.
+The detailed product plan remains in the private source repository.
 
 ## Architecture (excerpt)
 
