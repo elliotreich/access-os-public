@@ -1,46 +1,17 @@
-# Access OS — case study (production source remains private)
+# Access OS
 
-**Private source:** `access-os` (TypeScript 583k, Next.js) — not public. This repo is the public legibility layer.
+A directory might list a therapist as in network while the office says it accepts only a different plan from the same insurer. Access OS helps people decide which offices to call by comparing directory listings with recent reports for their plan.
 
-Access OS helps people find healthcare providers actually accepting their insurance — with confidence scores built from real user reports. Insurance directories are always wrong; Access OS tracks what users actually experienced.
+## How to read a result
 
-> Insurance directories are always wrong. Access OS fights this by tracking what users actually experienced.
+- Check that the plan matches. An office can accept one plan and decline another.
+- Look at when people contacted the office. Recent reports carry more weight.
+- Look for disagreement. Conflicting accounts lower confidence, and missing evidence leaves the answer open.
 
-## Why it exists
+A listing alone cannot confirm whether an office will accept a new patient or offer an appointment. Verify coverage with the office and insurer before booking.
 
-- Providers listed as in-network often aren’t
-- Offices listed as accepting patients may have six-month waitlists
-- “Call to verify” is the workaround, not the solution
+## Design decisions
 
-The detailed product plan remains in the private source repository.
+The Next.js and TypeScript application keeps a provider’s identity separate from reports about a particular plan. That distinction lets the same office have different evidence for different plans. People reporting a call should leave out names, diagnoses and other sensitive details.
 
-## Architecture (excerpt)
-
-```
-src/              — Next.js
-packages/         — shared
-migrations/       — schema
-scripts/          — ops
-```
-
-Next.js + TS, with `playwright` explores in private.
-
-## Tests & Maintenance
-
-```bash
-# In private checkout
-npm test
-pnpm test
-```
-
-## Source boundaries
-
-Private `access-os` remains private (scoring, no PHI). This docs repo is MIT and is the portfolio surface.
-
-## License
-
-MIT
-
-## Links
-
-- Private: `access-os` (TypeScript 583k, pushed 2026-08-17)
+This repository contains the [MIT-licensed case study](LICENSE). The production code and scoring implementation are private.
